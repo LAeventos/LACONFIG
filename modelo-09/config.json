@@ -1,0 +1,54 @@
+{
+  "id": "modelo-09",
+  "name": "Luxury",
+  "category": [
+    "eventos",
+    "buffet",
+    "entretenimento",
+    "equipamentos"
+  ],
+  "version": "4.4.0",
+  "generatorReady": true,
+  "layout": "simple-equipment-options-budget",
+  "palette": {
+    "primary": "#d31fd4",
+    "primaryDark": "#8b0d98",
+    "background": "#12001d",
+    "panel": "#09080b",
+    "text": "#ffffff"
+  },
+  "editableTextSelectors": {
+    "businessName": "[data-generator-text='businessName']",
+    "slogan": "[data-generator-text='slogan']",
+    "mainTitle": "[data-generator-text='mainTitle']",
+    "description": "[data-generator-text='description']",
+    "instagram": "[data-generator-text='instagram']",
+    "serviceArea": "[data-generator-text='serviceArea']"
+  },
+  "editableImages": {
+    "logo": "[data-generator-image='logo']",
+    "equipmentImages": ".equipment-card img",
+    "hero": "[data-generator-image='hero']"
+  },
+  "contactConfig": {
+    "file": "script.js",
+    "object": "TEMPLATE_CONFIG"
+  },
+  "equipmentSelector": ".equipment-card",
+  "budgetFormSelector": "#budgetForm",
+  "features": [
+    "equipment-categories",
+    "options-modal",
+    "package-selection",
+    "extras-selection",
+    "whatsapp-budget",
+    "optional-product-video",
+    "modal-fade-animation"
+  ],
+  "mediaFolders": {
+    "identity": "assets/midias/identidade",
+    "hero": "assets/midias/hero",
+    "equipment": "assets/midias/equipamentos",
+    "videos": "assets/midias/videos"
+  }
+}
