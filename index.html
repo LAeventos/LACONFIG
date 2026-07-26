@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LA Generator 4.4</title>
+  <meta name="description" content="Gerador interno de landing pages da LA Eventos">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">LA</div>
+      <div>
+        <strong>LA Generator</strong>
+        <small>Eventos</small>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu principal">
+      <button class="nav-item active" type="button">🚀 Novo Projeto</button>
+      <button class="nav-item" type="button" id="loadSavedBtn">📁 Carregar salvo</button>
+      <input id="savedProjectInput" type="file" accept=".json,.zip,application/json,application/zip" hidden>
+      <button class="nav-item" type="button">▦ Modelos</button>
+      <button class="nav-item" type="button">⚙ Configurações</button>
+    </nav>
+
+    <div class="sidebar-card">
+      <strong>Gerador interno</strong>
+      <p>Escolha um modelo, arraste os arquivos e gere a landing do cliente.</p>
+    </div>
+
+    <div class="user-box">
+      <div class="mini-logo">LA</div>
+      <div>
+        <strong>LA Eventos</strong>
+        <small>Administrador</small>
+      </div>
+    </div>
+  </aside>
+
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h1>Novo Projeto</h1>
+        <p>Monte uma landing page personalizada para o contratante.</p>
+      </div>
+      <button class="btn-outline" id="saveBtn" type="button">💾 Salvar projeto</button>
+    </header>
+
+    <section class="progress-bar" aria-label="Progresso">
+      <button class="progress-step active" data-step="1" type="button"><span>1</span><p>Modelo</p></button>
+      <div class="progress-line"></div>
+      <button class="progress-step" data-step="2" type="button"><span>2</span><p>Cores</p></button>
+      <div class="progress-line"></div>
+      <button class="progress-step" data-step="3" type="button"><span>3</span><p>Informações</p></button>
+      <div class="progress-line"></div>
+      <button class="progress-step" data-step="4" type="button"><span>4</span><p>Imagens</p></button>
+      <div class="progress-line"></div>
+      <button class="progress-step" data-step="5" type="button"><span>5</span><p>Formulário</p></button>
+      <div class="progress-line"></div>
+      <button class="progress-step" data-step="6" type="button"><span>6</span><p>Exportar</p></button>
+    </section>
+
+    <div class="workspace">
+      <section class="editor-panel">
+        <section id="step-1" class="step-screen active">
+          <span class="step-badge">ETAPA 1 DE 6</span>
+          <h2>Escolha o modelo</h2>
+          <p class="muted">Os 16 modelos oficiais seguem a mesma estrutura funcional e mudam somente a identidade visual.</p>
+          <div id="modelsGrid" class="models-grid"></div>
+        </section>
+
+        <section id="step-2" class="step-screen">
+          <span class="step-badge">ETAPA 2 DE 6</span>
+          <h2>Escolha as cores</h2>
+          <p class="muted">Use uma paleta pronta ou ajuste as cores manualmente.</p>
+
+          <div id="paletteGrid" class="palette-grid"></div>
+
+          <div class="form-grid color-form">
+            <label class="field">
+              <span>Cor principal</span>
+              <input id="primaryColor" type="color" value="#ff3ebf">
+            </label>
+            <label class="field">
+              <span>Cor secundária</span>
+              <input id="secondaryColor" type="color" value="#8b5cf6">
+            </label>
+            <label class="field">
+              <span>Cor de fundo</span>
+              <input id="backgroundColor" type="color" value="#08010f">
+            </label>
+            <label class="field">
+              <span>Cor do texto</span>
+              <input id="textColor" type="color" value="#ffffff">
+            </label>
+          </div>
+
+          <div class="content-editor-block details-box-section">
+            <div class="editor-section-title">
+              <div>
+                <span class="step-badge mini">CAIXA DOS EQUIPAMENTOS</span>
+                <h3>Design da caixa “Ver opções e detalhes”</h3>
+              </div>
+              <p class="muted">Altere esta caixa aqui. O resultado aparece imediatamente em todos os cards da prévia e também no ZIP exportado.</p>
+            </div>
+            <div class="hero-control-grid details-box-controls">
+              <label><small>Cor de fundo</small><input id="detailsButtonBg" type="color" value="#e7e7e7"></label>
+              <label><small>Cor do texto</small><input id="detailsButtonTextColor" type="color" value="#111111"></label>
+              <label><small>Cor da borda</small><input id="detailsButtonBorder" type="color" value="#777777"></label>
+              <label><small>Arredondamento</small><input id="detailsButtonRadius" type="range" min="0" max="40" value="12"><output id="detailsButtonRadiusValue">12 px</output></label>
+              <label><small>Espessura da borda</small><input id="detailsButtonBorderWidth" type="range" min="0" max="8" value="2"><output id="detailsButtonBorderWidthValue">2 px</output></label>
+              <label><small>Efeito da caixa</small><select id="detailsButtonEffect"><option value="metal">Metal / relevo</option><option value="shine">Brilho passando</option><option value="lift">Elevar ao passar</option><option value="pulse">Pulsação suave</option><option value="glass">Vidro / glass</option><option value="neon">Brilho neon</option><option value="none">Sem efeito</option></select></label>
+            </div>
+            <div class="details-presets" aria-label="Estilos prontos para a caixa">
+              <button type="button" data-details-preset="metal">Metal</button>
+              <button type="button" data-details-preset="glass">Vidro</button>
+              <button type="button" data-details-preset="neon">Neon</button>
+              <button type="button" data-details-preset="clean">Clean</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="step-3" class="step-screen">
+          <span class="step-badge">ETAPA 3 DE 6</span>
+          <h2>Informações da landing page</h2>
+          <p class="muted">Tudo que você digitar aparece na prévia em tempo real.</p>
+
+          <div class="form-grid">
+            <label class="field">
+              <span>Nome da empresa</span>
+              <input id="businessName" type="text" placeholder="Ex.: LA Eventos">
+            </label>
+            <label class="field">
+              <span>Slogan</span>
+              <input id="slogan" type="text" placeholder="Ex.: Experiências inesquecíveis">
+            </label>
+            <label class="field full">
+              <span>Título principal</span>
+              <textarea id="mainTitle" rows="3" placeholder="Transforme seu evento em uma experiência única"></textarea>
+            </label>
+            <label class="field full">
+              <span>Texto de apresentação</span>
+              <textarea id="description" placeholder="Conte em poucas linhas o que a empresa oferece."></textarea>
+            </label>
+            <div class="field full hero-text-controls">
+              <span>Ajuste da caixa do título principal</span>
+              <div class="hero-control-grid">
+                <label><small>Largura da caixa</small><input id="heroTitleWidth" type="range" min="260" max="1100" step="10" value="760"><output id="heroTitleWidthValue">760 px</output></label>
+                <label><small>Tamanho da fonte</small><input id="heroTitleSize" type="range" min="32" max="110" step="1" value="72"><output id="heroTitleSizeValue">72 px</output></label>
+                <label><small>Posição horizontal</small><input id="heroTitleX" type="range" min="-200" max="200" step="5" value="0"><output id="heroTitleXValue">0 px</output></label>
+                <label><small>Posição vertical</small><input id="heroTitleY" type="range" min="-160" max="160" step="5" value="0"><output id="heroTitleYValue">0 px</output></label>
+                <label><small>Alinhamento</small><select id="heroTitleAlign"><option value="left">Esquerda</option><option value="center" selected>Centro</option><option value="right">Direita</option></select></label>
+                <label><small>Animação</small><select id="heroTitleAnimation"><option value="fade-up">Subir suavemente</option><option value="zoom-in">Zoom suave</option><option value="slide-left">Entrar pela esquerda</option><option value="none">Sem animação</option></select></label>
+              </div>
+              <small class="field-help">Use Enter no título para escolher exatamente onde ele quebra de linha, como no exemplo da imagem.</small>
+            </div>
+            <div class="field full button-design-controls">
+              <span>Design do botão principal</span>
+              <p class="field-help">Edite o botão “Solicitar orçamento” da área principal.</p>
+              <div class="hero-control-grid">
+                <label><small>Cor do fundo</small><input id="heroButtonBg" type="color" value="#ffffff"></label>
+                <label><small>Cor do texto</small><input id="heroButtonText" type="color" value="#111111"></label>
+                <label><small>Cor da borda</small><input id="heroButtonBorder" type="color" value="#ffffff"></label>
+                <label><small>Arredondamento</small><input id="heroButtonRadius" type="range" min="0" max="40" value="10"><output id="heroButtonRadiusValue">10 px</output></label>
+                <label><small>Espessura da borda</small><input id="heroButtonBorderWidth" type="range" min="0" max="8" value="0"><output id="heroButtonBorderWidthValue">0 px</output></label>
+                <label><small>Efeito</small><select id="heroButtonEffect"><option value="lift">Elevar ao passar</option><option value="shine">Brilho passando</option><option value="pulse">Pulsação suave</option><option value="metal">Metal / relevo</option><option value="glass">Vidro / glass</option><option value="neon">Brilho neon</option><option value="none">Sem efeito</option></select></label>
+              </div>
+            </div>
+            <label class="field">
+              <span>WhatsApp</span>
+              <input id="whatsapp" type="tel" placeholder="5511999999999">
+            </label>
+            <label class="field">
+              <span>Instagram</span>
+              <input id="instagram" type="text" placeholder="@empresa">
+            </label>
+            <label class="field">
+              <span>Texto do botão</span>
+              <input id="buttonText" type="text" placeholder="Solicitar orçamento">
+            </label>
+            <label class="field">
+              <span>Cidade atendida</span>
+              <input id="serviceArea" type="text" placeholder="São Paulo e região">
+            </label>
+          </div>
+
+          <div class="content-editor-block">
+            <div class="editor-section-title">
+              <div>
+                <span class="step-badge mini">TEXTOS DA PÁGINA</span>
+                <h3>Títulos, botões e mensagens</h3>
+              </div>
+              <p class="muted">Altere também os textos das seções, do modal e do formulário.</p>
+            </div>
+            <div class="form-grid">
+              <label class="field"><span>Etiqueta da seção</span><input id="equipmentLabel" type="text"></label>
+              <label class="field"><span>Título da seção</span><input id="equipmentTitle" type="text"></label>
+              <label class="field"><span>Texto dos botões dos cards</span><input id="detailsButtonText" type="text"></label>
+              <label class="field"><span>Texto do botão flutuante</span><input id="floatingButtonText" type="text"></label>
+              <label class="field"><span>Etiqueta do orçamento</span><input id="budgetLabel" type="text"></label>
+              <label class="field"><span>Título do orçamento</span><input id="budgetTitle" type="text"></label>
+              <label class="field full"><span>Descrição do orçamento</span><textarea id="budgetDescription"></textarea></label>
+              <label class="field"><span>Botão de envio</span><input id="submitButtonText" type="text"></label>
+              <label class="field"><span>Aviso abaixo do formulário</span><input id="formNote" type="text"></label>
+              <label class="field"><span>Etiqueta do modal</span><input id="modalEyebrow" type="text"></label>
+              <label class="field"><span>Título das opções</span><input id="optionLegend" type="text"></label>
+              <label class="field"><span>Título dos adicionais</span><input id="extrasTitle" type="text"></label>
+              <label class="field"><span>Etiqueta da seleção</span><input id="selectedLabel" type="text"></label>
+              <label class="field"><span>Mensagem sem opção</span><input id="modalDefaultSelection" type="text"></label>
+              <label class="field"><span>Botão adicionar</span><input id="addOptionText" type="text"></label>
+              <label class="field"><span>Botão de vídeo</span><input id="videoButtonText" type="text"></label>
+            </div>
+          </div>
+
+          <div class="content-editor-block">
+            <div class="editor-section-title">
+              <div>
+                <span class="step-badge mini">EQUIPAMENTOS</span>
+                <h3>Edite os textos, a imagem e o vídeo de cada equipamento</h3>
+              </div>
+              <p class="muted">Abra cada equipamento para alterar o conteúdo e enviar a mídia exatamente para aquele card.</p>
+            </div>
+            <div id="equipmentEditors" class="equipment-editors"></div>
+          </div>
+        </section>
+
+        <section id="step-4" class="step-screen">
+          <span class="step-badge">ETAPA 4 DE 6</span>
+          <h2>Logo e imagem de fundo</h2>
+          <p class="muted">As imagens e os vídeos dos equipamentos já foram definidos na etapa anterior. Aqui ficam apenas a identidade da empresa e a imagem principal.</p>
+
+          <div class="upload-grid">
+            <div class="drop-zone" data-input="logoInput">
+              <input id="logoInput" type="file" accept="image/*" hidden>
+              <div class="drop-icon">🖼️</div>
+              <img id="logoUploadPreview" class="upload-preview hidden" alt="Prévia da logo">
+              <strong>Logo da empresa</strong>
+              <span>PNG, JPG, WEBP ou SVG</span>
+              <small id="logoFileName">Nenhum arquivo selecionado</small>
+            </div>
+
+            <div class="drop-zone" data-input="heroInput">
+              <input id="heroInput" type="file" accept="image/*" hidden>
+              <div class="drop-icon">🌄</div>
+              <img id="heroUploadPreview" class="upload-preview hidden" alt="Prévia da Hero">
+              <strong>Foto da Hero</strong>
+              <span>Imagem de destaque da primeira seção</span>
+              <small id="heroFileName">Nenhum arquivo selecionado</small>
+            </div>
+          </div>
+        </section>
+
+        <section id="step-5" class="step-screen">
+          <span class="step-badge">ETAPA 5 DE 6</span>
+          <h2>Formulário de orçamento</h2>
+          <p class="muted">Marque o que o contratante deverá informar no orçamento final.</p>
+
+          <div id="formFieldsGrid" class="check-grid">
+            <label><input type="checkbox" value="Nome" checked> Nome</label>
+            <label><input type="checkbox" value="Telefone" checked> Telefone</label>
+            <label><input type="checkbox" value="Tipo de evento" checked> Tipo de evento</label>
+            <label><input type="checkbox" value="Quantidade de pessoas" checked> Quantidade de pessoas</label>
+            <label><input type="checkbox" value="Data do evento" checked> Data do evento</label>
+            <label><input type="checkbox" value="Horário"> Horário</label>
+            <label><input type="checkbox" value="Cidade / Bairro" checked> Cidade / Bairro</label>
+            <label><input type="checkbox" value="Local do evento"> Local do evento</label>
+            <label><input type="checkbox" value="Equipamentos desejados" checked> Equipamentos desejados</label>
+            <label><input type="checkbox" value="Orçamento previsto"> Orçamento previsto</label>
+            <label><input type="checkbox" value="Mensagem adicional" checked> Mensagem adicional</label>
+          </div>
+        </section>
+
+        <section id="step-6" class="step-screen">
+          <span class="step-badge">ETAPA 6 DE 6</span>
+          <h2>Exportar projeto</h2>
+          <p class="muted">Revise o resumo e baixe os dados organizados do projeto.</p>
+
+          <div id="finalSummary" class="final-summary"></div>
+
+          <div class="export-actions">
+            <button id="downloadJsonBtn" class="btn-outline" type="button">Baixar configuração JSON</button>
+            <button id="downloadProjectBtn" class="btn-primary" type="button">Baixar site completo em ZIP</button>
+          </div>
+
+          <div class="notice">
+            <strong>Pronto para a próxima fase</strong>
+            <p>O Generator funciona diretamente no computador, sem precisar ser publicado. O ZIP final contém index.html, style.css, script.js, config.json e a pasta assets na raiz, pronto para o GitHub Pages.</p>
+          </div>
+        </section>
+
+        <div class="editor-actions">
+          <button id="backBtn" class="btn-outline" type="button">Voltar</button>
+          <button id="nextBtn" class="btn-primary" type="button">Próxima etapa</button>
+        </div>
+      </section>
+
+      <aside class="preview-panel">
+        <div class="preview-head">
+          <h3>Prévia em tempo real</h3>
+          <div class="device-tabs">
+            <button class="device-btn active" data-device="desktop" type="button">🖥 Desktop</button>
+            <button class="device-btn" data-device="mobile" type="button">📱 Mobile</button>
+          </div>
+        </div>
+
+        <div class="preview-stage">
+          <div id="livePreview" class="live-preview model-01">
+            <div class="preview-browser-bar"><span></span><span></span><span></span><b>Página completa — role dentro da prévia</b></div>
+            <iframe id="previewFrame" title="Prévia completa da landing page" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <p><span>Modelo</span><strong id="summaryModel">Modelo 01</strong></p>
+          <p><span>Etapa</span><strong id="summaryStep">1 de 6</strong></p>
+          <p><span>Status</span><strong class="status">Em criação</strong></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="vendor/jszip.min.js"></script>
+  <script src="js/models.js"></script>
+  <script src="js/templates-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
